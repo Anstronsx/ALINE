@@ -1,0 +1,207 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Aline — Paleta "Espectro Azul"
+ * Inspirada en montañas azules: del azul marino más profundo
+ * al azul hielo más claro.
+ *
+ * Navy profundo : #081A33  (sidebar / banners)
+ * Azul marino   : #0E2A47  (texto principal)
+ * Azul pizarra  : #44618E  (acentos secundarios)
+ * Azul medio    : #2E5FA9  (acción primaria)
+ * Azul cielo    : #5E87C7  (acentos)
+ * Azul hielo    : #C9DCF4  (fondos suaves)
+ * Blanco azulado: #F4F6FA  (fondo general)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-neon: var(--neon);
+  --color-cyan-electric: var(--cyan-electric);
+  --color-night: var(--night);
+  --font-display: "IBM Plex Sans", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Marca */
+  --night: #081a33;
+  --neon: #2e5fa9;
+  --cyan-electric: #5e87c7;
+
+  --background: #f4f6fa;
+  --foreground: #0e2a47;
+
+  --card: #ffffff;
+  --card-foreground: #0e2a47;
+  --popover: #ffffff;
+  --popover-foreground: #0e2a47;
+
+  --primary: #2e5fa9;
+  --primary-foreground: #ffffff;
+
+  --secondary: #e4ebf5;
+  --secondary-foreground: #0e2a47;
+
+  --muted: #ebf0f7;
+  --muted-foreground: #54687f;
+
+  --accent: #44618e;
+  --accent-foreground: #ffffff;
+
+  --destructive: #d0455b;
+  --destructive-foreground: #ffffff;
+
+  --border: #d9e2ef;
+  --input: #c9d6e8;
+  --ring: #2e5fa9;
+}
+
+/* Modo oscuro: el mismo espectro azul, en versión noche */
+.dark {
+  --night: #050d1a;
+  --neon: #5e87c7;
+  --cyan-electric: #7fa3d8;
+
+  --background: #0a1626;
+  --foreground: #e2eaf6;
+
+  --card: #0f2138;
+  --card-foreground: #e2eaf6;
+  --popover: #0f2138;
+  --popover-foreground: #e2eaf6;
+
+  --primary: #5e87c7;
+  --primary-foreground: #06101f;
+
+  --secondary: #1a2d49;
+  --secondary-foreground: #dce6f5;
+
+  --muted: #16273f;
+  --muted-foreground: #8fa3bf;
+
+  --accent: #7fa3d8;
+  --accent-foreground: #081a33;
+
+  --destructive: #db5a6e;
+  --destructive-foreground: #ffffff;
+
+  --border: #20354f;
+  --input: #2a4060;
+  --ring: #5e87c7;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(94, 135, 199, 0.06), transparent 45%),
+      radial-gradient(circle at 85% 90%, rgba(46, 95, 169, 0.05), transparent 50%);
+    background-attachment: fixed;
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(94, 135, 199, 0.1), transparent 45%),
+      radial-gradient(circle at 85% 90%, rgba(46, 95, 169, 0.12), transparent 50%);
+  }
+
+  code,
+  pre,
+  textarea,
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+@layer utilities {
+  /* Wordmark ALINE */
+  .font-logo {
+    font-family: "Michroma", var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    animation: logo-blink 2.8s ease-in-out infinite;
+  }
+
+  @keyframes logo-blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.35;
+    }
+  }
+
+  .glow-neon {
+    box-shadow: 0 6px 18px -6px rgba(46, 95, 169, 0.45);
+  }
+  .glow-cyan {
+    box-shadow: 0 6px 18px -6px rgba(94, 135, 199, 0.5);
+  }
+  .text-glow-neon {
+    text-shadow: none;
+  }
+  .text-glow-cyan {
+    text-shadow: none;
+  }
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(46, 95, 169, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(46, 95, 169, 0.05) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+
+  .dark .bg-grid {
+    background-image:
+      linear-gradient(rgba(94, 135, 199, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(94, 135, 199, 0.08) 1px, transparent 1px);
+  }
+}
