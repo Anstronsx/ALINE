@@ -11,8 +11,10 @@ node_modules
 dist
 .next
 .output
+tsconfig.tsbuildinfo
 
-# Local env files
+# Local env files — nunca subir secretos
+.env
 .env.local
 .env.*.local
 *.local
