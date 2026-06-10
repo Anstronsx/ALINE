@@ -1,4 +1,5 @@
 import { supabase } from "@/lib/supabase/client";
+import type { Json } from "@/lib/supabase/types";
 
 function deviceType(): "mobile" | "tablet" | "desktop" | "unknown" {
   if (typeof window === "undefined") return "unknown";
@@ -43,7 +44,7 @@ export async function endUserSession(exitPath?: string) {
 
   await supabase.rpc("end_user_session", {
     p_session_id: sessionId,
-    p_exit_path: exitPath ?? null,
+    p_exit_path: exitPath ?? undefined,
   });
 
   sessionStorage.removeItem("aline:session_id");
@@ -70,7 +71,7 @@ export async function trackPageView(path: string, pageTitle?: string) {
 /** Eventos de producto: tienda, AI mentor, solución, etc. */
 export async function trackProductEvent(
   eventName: string,
-  properties: Record<string, unknown> = {},
+  properties: Record<string, Json> = {},
   path?: string,
 ) {
   const {

@@ -226,14 +226,29 @@ function SidebarContent({
           <span className="flex-1">Home</span>
         </Link>
         {MAIN_NAV.map((it) => (
-          <NavItem key={it.key} {...it} active={active === it.key} onNavigate={onNavigate} />
+          <NavItem
+            key={it.key}
+            label={it.label}
+            icon={it.icon}
+            href={it.href}
+            badge={it.badge}
+            active={active === it.key}
+            onNavigate={onNavigate}
+          />
         ))}
 
         <p className="mt-6 px-3 text-[10px] font-semibold uppercase tracking-[0.25em] text-slate-500">
           Aprende
         </p>
         {LEARN_NAV.map((it) => (
-          <NavItem key={it.key} {...it} active={active === it.key} onNavigate={onNavigate} />
+          <NavItem
+            key={it.key}
+            label={it.label}
+            icon={it.icon}
+            href={it.href}
+            active={active === it.key}
+            onNavigate={onNavigate}
+          />
         ))}
 
         <div className="mt-auto rounded-xl border border-white/10 bg-white/5 p-4">
