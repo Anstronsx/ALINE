@@ -13,6 +13,10 @@ dist
 .output
 tsconfig.tsbuildinfo
 
+# Bun (usamos npm en Vercel)
+bun.lock
+bun.lockb
+
 # Local env files — nunca subir secretos
 .env
 .env.local
